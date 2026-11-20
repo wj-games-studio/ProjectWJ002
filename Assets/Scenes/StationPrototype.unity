@@ -6231,10 +6231,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StationFollowCamera
   target: {fileID: 909944292}
-  height: 6
-  distance: 8
+  height: 3
+  distance: 2
   angle: 29
-  fieldOfView: 65
+  fieldOfView: 70
   mouseSensitivity: 2
   collisionRadius: 0.2
 --- !u!1 &1435733442
