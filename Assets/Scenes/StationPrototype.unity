@@ -7912,6 +7912,7 @@ GameObject:
   - component: {fileID: 909944291}
   - component: {fileID: 909944290}
   - component: {fileID: 909944293}
+  - component: {fileID: 909944294}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -7987,6 +7988,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 302a11ada6d63de498c3bf5c658bcab4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StationClearState
+--- !u!114 &909944294
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 909944289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: adcd6570f71bac2479154b149b81fcb3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StationUrgencyGauge
+  startValue: 20
+  increasePerMeter: 0.7
+  increasePerIdleSecond: 0.08
 --- !u!1 &945439286
 GameObject:
   m_ObjectHideFlags: 0
