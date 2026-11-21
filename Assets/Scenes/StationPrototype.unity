@@ -7934,6 +7934,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StationWalker
   speed: 4
   turnSpeed: 12
+  dashSpeed: 7
+  dashSlowdownStart: 60
+  dashUnavailableAt: 80
 --- !u!143 &909944291
 CharacterController:
   m_ObjectHideFlags: 0
@@ -8000,8 +8003,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: adcd6570f71bac2479154b149b81fcb3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StationUrgencyGauge
-  startValue: 20
-  increasePerMeter: 0.7
+  startValue: 10
+  increasePerMeter: 0.35
   increasePerIdleSecond: 0.08
 --- !u!1 &945439286
 GameObject:

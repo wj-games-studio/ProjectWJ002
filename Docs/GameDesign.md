@@ -31,7 +31,7 @@
 
 **現状**：`Assets/Scenes/StationPrototype.unity` の `Main Camera` に `Station Follow Camera` を設定した、背後寄りのTPS視点。Inspectorに保存された現在値は Height 3、Distance 2、Angle 29、Field Of View 70。`Assets/Scripts/StationFollowCamera.cs` が追従、マウスによる水平・上下回転、障害物との距離調整を担当する。高さ・距離・初期角度・視野角と上下の回転範囲はInspectorで変更できる。上下の回転範囲の初期値は-25〜70度で、実際の見え方は試遊で要確認。シーンの値が実際のインスタンス設定であり、スクリプト内の初期値とは異なる。障害物が近い場合、カメラはさらに接近し得る。
 
-`Player` の `Station Walker` はWASDでカメラ基準の水平移動を行い、マウスでカメラを回す。Escでカーソルを解放し、クリックで再取得する。`Assets/Scripts/StationWalker.cs` とシーン内 `Player` のInspectorを参照。ダッシュは未実装。
+`Player` の `Station Walker` はWASDでカメラ基準の水平移動を行い、マウスでカメラを回す。移動中に左Shiftを押すとダッシュし、離すと歩きに戻る。移動入力を離すと慣性なく止まる。Escでカーソルを解放し、クリックで再取得する。`Assets/Scripts/StationWalker.cs` とシーン内 `Player` のInspectorを参照。
 
 **未検証**：採用した現在の画角で案内板・背後の通行人・足元が同時に見えるか。現在の通行人は背後から追い越してくる動きを持たないため、その条件も未検証。
 
@@ -45,9 +45,11 @@
 - 「便意の波」が来ると突然ダッシュできなくなり、歩きも一時的に大幅に遅くなる。波が引くと、その時点のゲージに応じた速度に戻る。
 - MAXに近づくほどBGMを小さくする。
 
-**現状**：試遊用ゲージは0〜100で、移動中は衝突後の水平実移動距離、静止中は経過時間に応じて増える。入力だけで進めない場合と視点回転のみの場合は静止扱い。100で失敗し、クリアと同じ更新で100に達した場合は失敗を優先する。クリア・失敗後は増加を止める。再生開始時に開始値に初期化する。リトライ機能、ダッシュ、衝突や階段による追加増加、便意の波、速度変化、BGM連動は未実装。駅の階段は仮の形状として配置されている。
+**現状**：試遊用ゲージは0〜100で、移動中は衝突後の水平実移動距離、静止中は経過時間に応じて増える。入力だけで進めない場合と視点回転のみの場合は静止扱い。100で失敗し、クリアと同じ更新で100に達した場合は失敗を優先する。クリア・失敗後は増加を止める。再生開始時に開始値に初期化する。ダッシュは持続時間制限なしで、便意の減速開始値から不可値まで速度が直線的に歩行速度へ近づき、不可値以上では歩行になる。ゲージが下がって不可値を下回れば再びダッシュできる。リトライ機能、衝突や階段による追加増加、便意の波、BGM連動は未実装。駅の階段は仮の形状として配置されている。
 
-**試作用の仮値**：`Assets/Scenes/StationPrototype.unity` の `Player` / `Station Urgency Gauge` に開始値20、1mあたり0.7、静止1秒あたり0.08を設定。清掃中のトイレを確認して利用可能な個室に到着した際に80前後になるかは、実際の経路と操作で試遊確認・調整が必要。
+**試作用の仮値**：`Assets/Scenes/StationPrototype.unity` の `Player` / `Station Urgency Gauge` に現在のInspector値として開始値10、1mあたり0.35、静止1秒あたり0.08を設定。調整値は試作用で、正式採用は未確認。清掃中のトイレを確認して利用可能な個室に到着した際に80前後になるかは、実際の経路と操作で試遊確認・調整が必要。
+
+**ダッシュの試作用仮値**：`Assets/Scenes/StationPrototype.unity` の `Player` / `Station Walker` は歩行速度4、基本ダッシュ速度7、減速開始値60、ダッシュ不可値80。操作感と値は試遊後に要確認。
 
 **要確認**：増加率、衝突・階段の算定方法、波の発生条件・長さ、走れなくなる境界、BGMの音量曲線などの具体値。試遊と採用判断の後、設定元をここから参照する。
 
@@ -83,7 +85,7 @@
 - ゲージの開始値・移動距離あたり・静止時間あたりの増加量：`Assets/Scenes/StationPrototype.unity` の `Player` / `Station Urgency Gauge`。挙動は `Assets/Scripts/StationUrgencyGauge.cs`。
 - クリア判定：`Assets/Scenes/StationPrototype.unity` 内の各個室のクリアTrigger、挙動は `Assets/Scripts/StationClearTrigger.cs`、共通クリア状態は `Assets/Scripts/StationClearState.cs`。
 - `Main Camera` の追従設定：上記シーンの `Station Follow Camera`。挙動は `Assets/Scripts/StationFollowCamera.cs`。
-- プレイヤーの速度・回転速度：上記シーンの `Player` / `Station Walker`。挙動は `Assets/Scripts/StationWalker.cs`。
+- プレイヤーの歩行・ダッシュ速度、減速開始値、ダッシュ不可値、回転速度：上記シーンの `Player` / `Station Walker`。挙動は `Assets/Scripts/StationWalker.cs`。
 - 通行人の両端・速度：上記シーンの各 `Crossing passenger` / `Crowd Walker`。挙動は `Assets/Scripts/CrowdWalker.cs`。
 - シーン生成のひな形：`Assets/Editor/StationSceneBuilder.cs` と `Assets/Editor/StationThirdPersonSetup.cs`。生成時にシーンを作り直すため、現在のInspector調整をそのまま保持するとは限らない。
 - 設備・小物のPrefab：`Assets/Prehab/RestroomFixtures/Prefabs` および `Assets/StationProps/Prefabs`。ゲームプレイ用の独立した設定アセット（`.asset`）はない。Project SettingsにはUnityのプロジェクト設定がある。
