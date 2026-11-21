@@ -1459,6 +1459,74 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &286622259
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 286622260}
+  - component: {fileID: 286622262}
+  - component: {fileID: 286622261}
+  m_Layer: 0
+  m_Name: Available toilet clear trigger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &286622260
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 286622259}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.18714046, y: -0.39999998, z: -1.079998}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 379945396}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &286622261
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 286622259}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcedff65c6b072b4482f3cf7f44d65e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StationClearTrigger
+  player: {fileID: 909944291}
+  isAvailable: 1
+--- !u!65 &286622262
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 286622259}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.3, y: 0.65, z: 0.18}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &292128708
 GameObject:
   m_ObjectHideFlags: 0
@@ -2177,9 +2245,17 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 7033796831024312520, guid: cbc605b0a886f2f4eb27ff615f187b8c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 286622260}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cbc605b0a886f2f4eb27ff615f187b8c, type: 3}
+--- !u!4 &379945396 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7033796831024312520, guid: cbc605b0a886f2f4eb27ff615f187b8c, type: 3}
+  m_PrefabInstance: {fileID: 379945395}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &432382947
 GameObject:
   m_ObjectHideFlags: 0
@@ -7835,6 +7911,7 @@ GameObject:
   - component: {fileID: 909944292}
   - component: {fileID: 909944291}
   - component: {fileID: 909944290}
+  - component: {fileID: 909944293}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -7898,6 +7975,18 @@ Transform:
   - {fileID: 2084791577}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &909944293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 909944289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 302a11ada6d63de498c3bf5c658bcab4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StationClearState
 --- !u!1 &945439286
 GameObject:
   m_ObjectHideFlags: 0
@@ -8292,9 +8381,17 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 7033796831024312520, guid: cbc605b0a886f2f4eb27ff615f187b8c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1879954153}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cbc605b0a886f2f4eb27ff615f187b8c, type: 3}
+--- !u!4 &1053750301 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7033796831024312520, guid: cbc605b0a886f2f4eb27ff615f187b8c, type: 3}
+  m_PrefabInstance: {fileID: 1053750300}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1084686892
 GameObject:
   m_ObjectHideFlags: 0
@@ -9791,6 +9888,8 @@ MonoBehaviour:
   fieldOfView: 70
   mouseSensitivity: 2
   collisionRadius: 0.2
+  minPitch: -25
+  maxPitch: 70
 --- !u!1 &1381803720
 GameObject:
   m_ObjectHideFlags: 0
@@ -15653,6 +15752,74 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1879954152
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1879954153}
+  - component: {fileID: 1879954155}
+  - component: {fileID: 1879954154}
+  m_Layer: 0
+  m_Name: Toilet clear trigger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1879954153
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1879954152}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.18714046, y: -0.39999998, z: -1.6399994}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1053750301}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1879954154
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1879954152}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcedff65c6b072b4482f3cf7f44d65e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StationClearTrigger
+  player: {fileID: 909944291}
+  isAvailable: 0
+--- !u!65 &1879954155
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1879954152}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.3, y: 0.65, z: 0.18}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!43 &1928292538
 Mesh:
   m_ObjectHideFlags: 0
@@ -20100,6 +20267,74 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: -90}
+--- !u!1 &2010171318
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2010171319}
+  - component: {fileID: 2010171321}
+  - component: {fileID: 2010171320}
+  m_Layer: 0
+  m_Name: Toilet clear trigger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2010171319
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2010171318}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.18714046, y: -0.39999998, z: -1.6399994}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5251487185890705296}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2010171320
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2010171318}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcedff65c6b072b4482f3cf7f44d65e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StationClearTrigger
+  player: {fileID: 909944291}
+  isAvailable: 0
+--- !u!65 &2010171321
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2010171318}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.3, y: 0.65, z: 0.18}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &2084791576
 GameObject:
   m_ObjectHideFlags: 0
@@ -20515,9 +20750,17 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 7033796831024312520, guid: cbc605b0a886f2f4eb27ff615f187b8c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2010171319}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cbc605b0a886f2f4eb27ff615f187b8c, type: 3}
+--- !u!4 &5251487185890705296 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7033796831024312520, guid: cbc605b0a886f2f4eb27ff615f187b8c, type: 3}
+  m_PrefabInstance: {fileID: 5251487185890705295}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
