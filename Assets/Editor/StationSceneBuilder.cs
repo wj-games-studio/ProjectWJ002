@@ -34,11 +34,11 @@ public static class StationSceneBuilder {
         RenderSettings.ambientLight=new Color(.65f,.65f,.65f);
         var sun=new GameObject("Directional Light"); var light=sun.AddComponent<Light>(); light.type=LightType.Directional; light.intensity=1.1f; sun.transform.rotation=Quaternion.Euler(48,-30,0);
         Box("Concourse floor",new Vector3(0,-.15f,17),new Vector3(28,.3f,38),floor);
-        Box("Upper passage floor",new Vector3(0,-.15f,35),new Vector3(28,.3f,8),floor);
+        Box("Upper passage floor",new Vector3(0,-.15f,45.0f),new Vector3(28,.3f,28.0f),floor);
         // Outer enclosure. The central island leaves a return route to its west and a passage to its east.
-        Box("West boundary",new Vector3(-14,2,18),new Vector3(.4f,4,40),wall);
-        Box("East boundary",new Vector3(14,2,18),new Vector3(.4f,4,40),wall);
-        Box("North boundary",new Vector3(0,2,39),new Vector3(28,4,.4f),wall);
+        Box("West boundary",new Vector3(-14,2,28.0f),new Vector3(.4f,4,60.0f),wall);
+        Box("East boundary",new Vector3(14,2,28.0f),new Vector3(.4f,4,60.0f),wall);
+        Box("North boundary",new Vector3(0,2,59.0f),new Vector3(28,4,.4f),wall);
         Box("South boundary",new Vector3(0,2,-2),new Vector3(28,4,.4f),wall);
         Box("West island",new Vector3(-6.4f,1.8f,20),new Vector3(1,3.6f,14),wall);
         Box("East island south",new Vector3(6.4f,1.8f,18),new Vector3(1,3.6f,4),wall); Box("East island north",new Vector3(6.4f,1.8f,27),new Vector3(1,3.6f,4),wall);
@@ -47,7 +47,7 @@ public static class StationSceneBuilder {
         Label("Station name","MINATO CENTRAL STATION",new Vector3(0,3.3f,-1.75f),.035f,Color.white,180);
         Box("Tactile main",new Vector3(0,.012f,15),new Vector3(.55f,.024f,27),yellow,false);
         Box("Tactile cross",new Vector3(0,.014f,11),new Vector3(19,.025f,.55f),yellow,false);
-        Box("Tactile return",new Vector3(-10,.015f,21),new Vector3(.55f,.025f,20),yellow,false);
+        Box("Tactile return",new Vector3(-10,.015f,31.0f),new Vector3(.55f,.025f,40.0f),yellow,false);
         Box("Tactile connector",new Vector3(10,.015f,27),new Vector3(.55f,.025f,17),yellow,false);
         Box("Tactile north",new Vector3(0,.015f,34),new Vector3(20,.025f,.55f),yellow,false);
         // Closed toilet under a solid flight of stairs.
@@ -63,21 +63,21 @@ public static class StationSceneBuilder {
         Sign("<  RETURN TO OPEN WC     |     LINK PASSAGE  >",0,19.5f,9);
         Sign("OPEN WC  <    LINK PASSAGE",10,30,6);
         Sign("OPEN WC  AHEAD",-10,25,5);
-        Sign("< OPEN WC",0,33,5);
+        Sign("OPEN WC AHEAD",0,33,5);
         // Open restroom: south-facing doorway and open cubicle entrance.
-        Box("Restroom back",new Vector3(-10,1.6f,38),new Vector3(7,3.2f,.3f),wall);
-        Box("Restroom west",new Vector3(-13.35f,1.6f,35.5f),new Vector3(.3f,3.2f,5),wall);
-        Box("Restroom east",new Vector3(-6.65f,1.6f,35.5f),new Vector3(.3f,3.2f,5),wall);
-        Box("Restroom front left",new Vector3(-12.4f,1.6f,33),new Vector3(1.6f,3.2f,.3f),wall);
-        Box("Restroom front right",new Vector3(-7.6f,1.6f,33),new Vector3(1.6f,3.2f,.3f),wall);
-        Box("Open restroom sign",new Vector3(-10,2.65f,32.8f),new Vector3(3.4f,.7f,.15f),green,false);
-        Label("Open WC label","WC  OPEN",new Vector3(-10,2.65f,32.7f),.027f,Color.white);
-        Box("Cubicle left partition",new Vector3(-11.5f,1.15f,36.5f),new Vector3(.12f,2.3f,2.6f),metal);
-        Box("Cubicle right partition",new Vector3(-8.5f,1.15f,36.5f),new Vector3(.12f,2.3f,2.6f),metal);
-        Box("Cubicle open door",new Vector3(-8.62f,1.1f,35.2f),new Vector3(.12f,2.2f,1.3f),green);
-        Box("Toilet base",new Vector3(-10,.35f,37.2f),new Vector3(.65f,.7f,.9f),white);
-        Box("Toilet tank",new Vector3(-10,.75f,37.7f),new Vector3(.8f,.85f,.25f),white);
-        Label("Available stall","AVAILABLE",new Vector3(-10,2.35f,35.1f),.02f,new Color(.05f,.4f,.15f));
+        Box("Restroom back",new Vector3(-10,1.6f,58.0f),new Vector3(7,3.2f,.3f),wall);
+        Box("Restroom west",new Vector3(-13.35f,1.6f,55.5f),new Vector3(.3f,3.2f,5),wall);
+        Box("Restroom east",new Vector3(-6.65f,1.6f,55.5f),new Vector3(.3f,3.2f,5),wall);
+        Box("Restroom front left",new Vector3(-12.4f,1.6f,53.0f),new Vector3(1.6f,3.2f,.3f),wall);
+        Box("Restroom front right",new Vector3(-7.6f,1.6f,53.0f),new Vector3(1.6f,3.2f,.3f),wall);
+        Box("Open restroom sign",new Vector3(-10,2.65f,52.8f),new Vector3(3.4f,.7f,.15f),green,false);
+        Label("Open WC label","WC  OPEN",new Vector3(-10,2.65f,52.7f),.027f,Color.white);
+        Box("Cubicle left partition",new Vector3(-11.5f,1.15f,56.5f),new Vector3(.12f,2.3f,2.6f),metal);
+        Box("Cubicle right partition",new Vector3(-8.5f,1.15f,56.5f),new Vector3(.12f,2.3f,2.6f),metal);
+        Box("Cubicle open door",new Vector3(-8.62f,1.1f,55.2f),new Vector3(.12f,2.2f,1.3f),green);
+        Box("Toilet base",new Vector3(-10,.35f,57.2f),new Vector3(.65f,.7f,.9f),white);
+        Box("Toilet tank",new Vector3(-10,.75f,57.7f),new Vector3(.8f,.85f,.25f),white);
+        Label("Available stall","AVAILABLE",new Vector3(-10,2.35f,55.1f),.02f,new Color(.05f,.4f,.15f));
         for(int i=-2;i<=2;i++) Person(new Vector3(-11+i*.5f,0,10+i*.7f),new Vector3(11+i*.5f,0,10+i*.7f),i%2==0?blue:glass);
         for(int i=0;i<4;i++) { Box("Concourse column",new Vector3(-11+i*7.3f,2.2f,5),new Vector3(.65f,4.4f,.65f),wall); }
         var player=new GameObject("Player - WASD and mouse"); player.transform.position=new Vector3(0,.05f,3); var cc=player.AddComponent<CharacterController>(); cc.height=1.8f; cc.radius=.3f; cc.center=new Vector3(0,.9f,0); player.AddComponent<StationWalker>();

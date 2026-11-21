@@ -12,11 +12,11 @@ public static class StationRouteCheck {
         Segment(new Vector3(0,0,3),new Vector3(0,0,23));
         Segment(new Vector3(0,0,23),new Vector3(0,0,11));
         Segment(new Vector3(0,0,11),new Vector3(-10,0,11));
-        Segment(new Vector3(-10,0,11),new Vector3(-10,0,36));
+        Segment(new Vector3(-10,0,11),new Vector3(-10,0,56));
         Segment(new Vector3(0,0,23),new Vector3(10,0,23));
         Segment(new Vector3(10,0,23),new Vector3(10,0,32));
         Segment(new Vector3(10,0,32),new Vector3(-10,0,32));
-        Segment(new Vector3(-10,0,32),new Vector3(-10,0,36));
+        Segment(new Vector3(-10,0,32),new Vector3(-10,0,56));
         Debug.Log("Both walking routes pass collision checks");
     }
 }

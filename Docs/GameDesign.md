@@ -19,7 +19,7 @@
 
 **企画**：改札前から始まり、人の流れが交差するコンコースを抜けると、階段の下に清掃中のトイレがある。そこから引き返すルートと連絡通路を回るルートで、使える個室がある別のトイレに行ける。案内板は分かれ道に着く手前から見えるように配置する。満室や清掃中は現地で分かる。
 
-**現状**：`Assets/Scenes/StationPrototype.unity` に改札、交差する通行人、階段下の清掃中トイレ、2つの迂回経路、開いた個室と案内板を配置している。清掃中・利用可能は固定の見た目で表現している。案内板は英語の仮表示。開いた個室はモデル上の空間であり、状態を持つトイレ機能ではない。`Assets/Editor/StationRouteCheck.cs` は2経路の衝突チェックを行うが、試遊での視認性や誘導の検証には代わらない。
+**現状**：`Assets/Scenes/StationPrototype.unity` に改札、交差する通行人、階段下の清掃中トイレ、2つの迂回経路、開いた個室と案内板を配置している。利用可能なトイレは奥の通路を20ユニット延長した先に配置した試作で、距離感は試遊後に要確認。清掃中・利用可能は固定の見た目で表現している。案内板は英語の仮表示。開いた個室はモデル上の空間であり、状態を持つトイレ機能ではない。`Assets/Editor/StationRouteCheck.cs` は2経路の衝突チェックを行うが、試遊での視認性や誘導の検証には代わらない。
 
 **要確認**：現在の案内板が実際の画角・移動速度で分岐前に読めるか、両ルートの分かりやすさ、個室への進入・到達が遊びとして成立するか。駅のレイアウトや表現の正式採用も未確認。
 
@@ -29,7 +29,7 @@
 
 **当初の企画意図**：斜め上からの俯瞰寄りの三人称視点。プレイヤーを画面中央より少し下に置き、進行方向のトイレ案内板と背後から追い越してくる通行人を同時に見られる画角を目指した。プレイヤー周囲の床と通行人の足元が見える広さを想定している。
 
-**現状**：`Assets/Scenes/StationPrototype.unity` の `Main Camera` に `Station Follow Camera` を設定した、背後寄りのTPS視点。Inspectorに保存された現在値は Height 3、Distance 2、Angle 29、Field Of View 70。`Assets/Scripts/StationFollowCamera.cs` が追従、マウスによる水平回転、障害物との距離調整を担当する。高さ・距離・角度・視野角はInspectorで変更できる。シーンの値が実際のインスタンス設定であり、スクリプト内の初期値とは異なる。障害物が近い場合、カメラはさらに接近し得る。
+**現状**：`Assets/Scenes/StationPrototype.unity` の `Main Camera` に `Station Follow Camera` を設定した、背後寄りのTPS視点。Inspectorに保存された現在値は Height 3、Distance 2、Angle 29、Field Of View 70。`Assets/Scripts/StationFollowCamera.cs` が追従、マウスによる水平・上下回転、障害物との距離調整を担当する。高さ・距離・初期角度・視野角と上下の回転範囲はInspectorで変更できる。上下の回転範囲の初期値は-25〜70度で、実際の見え方は試遊で要確認。シーンの値が実際のインスタンス設定であり、スクリプト内の初期値とは異なる。障害物が近い場合、カメラはさらに接近し得る。
 
 `Player` の `Station Walker` はWASDでカメラ基準の水平移動を行い、マウスでカメラを回す。Escでカーソルを解放し、クリックで再取得する。`Assets/Scripts/StationWalker.cs` とシーン内 `Player` のInspectorを参照。ダッシュは未実装。
 
@@ -82,5 +82,6 @@
 - プレイヤーの速度・回転速度：上記シーンの `Player` / `Station Walker`。挙動は `Assets/Scripts/StationWalker.cs`。
 - 通行人の両端・速度：上記シーンの各 `Crossing passenger` / `Crowd Walker`。挙動は `Assets/Scripts/CrowdWalker.cs`。
 - シーン生成のひな形：`Assets/Editor/StationSceneBuilder.cs` と `Assets/Editor/StationThirdPersonSetup.cs`。生成時にシーンを作り直すため、現在のInspector調整をそのまま保持するとは限らない。
-- 現時点で `Assets` 内にPrefabおよびゲームプレイ用の独立した設定アセット（`.asset`）はない。Project SettingsにはUnityのプロジェクト設定がある。
+- 設備・小物のPrefab：`Assets/Prehab/RestroomFixtures/Prefabs` および `Assets/StationProps/Prefabs`。ゲームプレイ用の独立した設定アセット（`.asset`）はない。Project SettingsにはUnityのプロジェクト設定がある。
+- 別シーン：`Assets/Scenes/Stage1_Station.unity`。Build Settingsへの登録は未設定。
 
