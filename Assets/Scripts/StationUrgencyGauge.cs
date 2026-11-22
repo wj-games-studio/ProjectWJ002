@@ -6,11 +6,14 @@ public sealed class StationUrgencyGauge : MonoBehaviour
     [SerializeField, Range(0f, 100f)] private float startValue = 20f;
     [SerializeField, Min(0f)] private float increasePerMeter = 0.7f;
     [SerializeField, Min(0f)] private float increasePerIdleSecond = 0.08f;
+    [SerializeField, Min(0f)] private float increasePerFallMeter = 5f;
     public float Value { get; private set; }
     private Vector3 previousPosition;
     private GUIStyle labelStyle;
     private Font japaneseFont;
     private CharacterController controller;
+    private bool airborne;
+    private float fallStartHeight;
 
     private void Awake()
     {
@@ -24,13 +27,31 @@ public sealed class StationUrgencyGauge : MonoBehaviour
     {
         Vector3 current = transform.position;
         Vector3 delta = current - previousPosition;
+        float fallIncrease = UpdateFall(previousPosition, current);
         previousPosition = current;
         delta.y = 0f;
         float distance = delta.magnitude;
         float increase = distance > 0.0001f
             ? distance * Mathf.Max(0f, increasePerMeter) * StairMultiplier(delta)
             : Mathf.Max(0f, deltaTime) * Mathf.Max(0f, increasePerIdleSecond);
-        Value = Mathf.Clamp(Value + increase, 0f, 100f);
+        Value = Mathf.Clamp(Value + increase + fallIncrease, 0f, 100f);
+    }
+
+    private float UpdateFall(Vector3 previous, Vector3 current)
+    {
+        if (controller == null) return 0f;
+        if (!controller.isGrounded)
+        {
+            if (!airborne) { airborne = true; fallStartHeight = Mathf.Max(previous.y, current.y); }
+            else fallStartHeight = Mathf.Max(fallStartHeight, current.y);
+            return 0f;
+        }
+        if (!airborne) return 0f;
+        airborne = false;
+        float height = Mathf.Max(0f, fallStartHeight - current.y);
+        // Normal stair treads and small steps are not high falls; qualifying falls add their full height.
+        float minimum = (controller.stepOffset + controller.skinWidth) * Mathf.Abs(transform.lossyScale.y);
+        return height > minimum ? height * Mathf.Max(0f, increasePerFallMeter) : 0f;
     }
 
     private float StairMultiplier(Vector3 movement)

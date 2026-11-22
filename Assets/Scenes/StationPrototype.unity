@@ -8100,6 +8100,7 @@ MonoBehaviour:
   startValue: 10
   increasePerMeter: 0.35
   increasePerIdleSecond: 0.08
+  increasePerFallMeter: 5
 --- !u!1 &945439286
 GameObject:
   m_ObjectHideFlags: 0
