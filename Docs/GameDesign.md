@@ -45,7 +45,7 @@
 - 「便意の波」が来ると突然ダッシュできなくなり、歩きも一時的に大幅に遅くなる。波が引くと、その時点のゲージに応じた速度に戻る。
 - MAXに近づくほどBGMを小さくする。
 
-**現状**：試遊用ゲージは0〜100で、移動中は衝突後の水平実移動距離、静止中は経過時間に応じて増える。入力だけで進めない場合と視点回転のみの場合は静止扱い。100で失敗し、クリアと同じ更新で100に達した場合は失敗を優先する。クリア・失敗後は増加を止める。再生開始時に開始値に初期化する。ダッシュは持続時間制限なしで、便意の減速開始値から不可値まで速度が直線的に歩行速度へ近づき、不可値以上では歩行になる。ゲージが下がって不可値を下回れば再びダッシュできる。リトライ機能、衝突や階段による追加増加、便意の波、BGM連動は未実装。駅の階段は仮の形状として配置されている。
+**現状**：試遊用ゲージは0〜100で、移動中は衝突後の水平実移動距離、静止中は経過時間に応じて増える。入力だけで進めない場合と視点回転のみの場合は静止扱い。100で失敗し、クリアと同じ更新で100に達した場合は失敗を優先する。クリア・失敗後は増加を止める。再生開始時に開始値に初期化する。ダッシュは持続時間制限なしで、便意の減速開始値から不可値まで速度が直線的に歩行速度へ近づき、不可値以上では歩行になる。ゲージが下がって不可値を下回れば再びダッシュできる。指定した対象への衝突時には通常・ダッシュ別の値を1回加算し、離れて再接触すると再加算する。複数Colliderを持つ同一対象は1つとして扱う。リトライ機能、階段による追加増加、便意の波、BGM連動は未実装。駅の階段は仮の形状として配置されている。
 
 **試作用の仮値**：`Assets/Scenes/StationPrototype.unity` の `Player` / `Station Urgency Gauge` に現在のInspector値として開始値10、1mあたり0.35、静止1秒あたり0.08を設定。調整値は試作用で、正式採用は未確認。清掃中のトイレを確認して利用可能な個室に到着した際に80前後になるかは、実際の経路と操作で試遊確認・調整が必要。
 
@@ -57,7 +57,9 @@
 
 **企画**：人やオブジェクトには固定の動きとランダムな動きがある。駅の通行人には歩く速さの個人差を設け、リトライ時に通れる隙や出会う位置が変わり得る。背後から追い越す通行人も想定する。再開地点はステージ開始とチェックポイントが候補。
 
-**現状**：シーンの `Crossing passenger` は5人。`Assets/Scripts/CrowdWalker.cs` により固定された両端間を往復し、開始時の移動位相のみランダム。シーン上の各 `CrowdWalker` の speed はすべて1.4で、速度の個人差や追い越し動作はない。見た目の通行人にはColliderがなく、プレイヤーと衝突しない。リトライやチェックポイントは未実装。
+**現状**：シーンの `Crossing passenger` は5人。`Assets/Scripts/CrowdWalker.cs` により固定された両端間を往復し、開始時の移動位相のみランダム。シーン上の各 `CrowdWalker` の speed はすべて1.4で、速度の個人差や追い越し動作はない。通行人には固体Colliderと Station Collision Target を設定し、プレイヤーにぶつかると止まる。通行人が静止中のプレイヤーに接触した場合も通常時の衝突加算を行う。リトライやチェックポイントは未実装。
+
+**衝突の試作用仮値**：各 `Crossing passenger` の `Station Collision Target` は Walking Increase 2、Dashing Increase 5。指定のない壁・床・階段は衝突分を加算しない。値や群衆の通行感は試遊後に要確認。
 
 **要確認**：再開地点の採用方法、通行人の経路・速度・ランダム性、衝突や回避の具体的なルール。
 
@@ -86,6 +88,7 @@
 - クリア判定：`Assets/Scenes/StationPrototype.unity` 内の各個室のクリアTrigger、挙動は `Assets/Scripts/StationClearTrigger.cs`、共通クリア状態は `Assets/Scripts/StationClearState.cs`。
 - `Main Camera` の追従設定：上記シーンの `Station Follow Camera`。挙動は `Assets/Scripts/StationFollowCamera.cs`。
 - プレイヤーの歩行・ダッシュ速度、減速開始値、ダッシュ不可値、回転速度：上記シーンの `Player` / `Station Walker`。挙動は `Assets/Scripts/StationWalker.cs`。
+- 衝突対象ごとの加算量：対象の共通親に付けた `Station Collision Target`。通行人の設定は上記シーンの各 `Crossing passenger`。挙動は `Assets/Scripts/StationCollisionTarget.cs` と `Assets/Scripts/StationWalker.cs`。
 - 通行人の両端・速度：上記シーンの各 `Crossing passenger` / `Crowd Walker`。挙動は `Assets/Scripts/CrowdWalker.cs`。
 - シーン生成のひな形：`Assets/Editor/StationSceneBuilder.cs` と `Assets/Editor/StationThirdPersonSetup.cs`。生成時にシーンを作り直すため、現在のInspector調整をそのまま保持するとは限らない。
 - 設備・小物のPrefab：`Assets/Prehab/RestroomFixtures/Prefabs` および `Assets/StationProps/Prefabs`。ゲームプレイ用の独立した設定アセット（`.asset`）はない。Project SettingsにはUnityのプロジェクト設定がある。
