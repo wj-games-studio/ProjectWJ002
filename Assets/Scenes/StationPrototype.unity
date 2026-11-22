@@ -3925,6 +3925,7 @@ GameObject:
   - component: {fileID: 769785089}
   - component: {fileID: 769785088}
   - component: {fileID: 769785087}
+  - component: {fileID: 769785093}
   m_Layer: 0
   m_Name: Stairs
   m_TagString: Untagged
@@ -7552,6 +7553,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 90, y: 90, z: -90}
+--- !u!114 &769785093
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 769785086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 793a92af225a9d14f8508bbb75003235, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StationStaircase
+  uphillDirection: {x: 0, y: 0, z: 1}
+  uphillMultiplier: 1.1
+  downhillMultiplier: 1.3
 --- !u!1 &775887002
 GameObject:
   m_ObjectHideFlags: 0
@@ -11641,6 +11657,7 @@ GameObject:
   - component: {fileID: 1689244313}
   - component: {fileID: 1689244312}
   - component: {fileID: 1689244311}
+  - component: {fileID: 1689244317}
   m_Layer: 0
   m_Name: Stairs (2)
   m_TagString: Untagged
@@ -15268,6 +15285,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 90, y: 180, z: -90}
+--- !u!114 &1689244317
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1689244310}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 793a92af225a9d14f8508bbb75003235, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StationStaircase
+  uphillDirection: {x: 1, y: 0, z: 0}
+  uphillMultiplier: 1.1
+  downhillMultiplier: 1.3
 --- !u!1 &1716238922
 GameObject:
   m_ObjectHideFlags: 0
@@ -16854,6 +16886,7 @@ GameObject:
   - component: {fileID: 1994159285}
   - component: {fileID: 1994159284}
   - component: {fileID: 1994159283}
+  - component: {fileID: 1994159289}
   m_Layer: 0
   m_Name: Stairs (1)
   m_TagString: Untagged
@@ -20481,6 +20514,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: -90}
+--- !u!114 &1994159289
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1994159282}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 793a92af225a9d14f8508bbb75003235, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StationStaircase
+  uphillDirection: {x: -1, y: 0, z: 0}
+  uphillMultiplier: 1.1
+  downhillMultiplier: 1.3
 --- !u!1 &2010171318
 GameObject:
   m_ObjectHideFlags: 0

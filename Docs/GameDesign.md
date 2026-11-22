@@ -45,9 +45,11 @@
 - 「便意の波」が来ると突然ダッシュできなくなり、歩きも一時的に大幅に遅くなる。波が引くと、その時点のゲージに応じた速度に戻る。
 - MAXに近づくほどBGMを小さくする。
 
-**現状**：試遊用ゲージは0〜100で、移動中は衝突後の水平実移動距離、静止中は経過時間に応じて増える。入力だけで進めない場合と視点回転のみの場合は静止扱い。100で失敗し、クリアと同じ更新で100に達した場合は失敗を優先する。クリア・失敗後は増加を止める。再生開始時に開始値に初期化する。ダッシュは持続時間制限なしで、便意の減速開始値から不可値まで速度が直線的に歩行速度へ近づき、不可値以上では歩行になる。ゲージが下がって不可値を下回れば再びダッシュできる。指定した対象への衝突時には通常・ダッシュ別の値を1回加算し、離れて再接触すると再加算する。複数Colliderを持つ同一対象は1つとして扱う。リトライ機能、階段による追加増加、便意の波、BGM連動は未実装。駅の階段は仮の形状として配置されている。
+**現状**：試遊用ゲージは0〜100で、移動中は衝突後の水平実移動距離、静止中は経過時間に応じて増える。入力だけで進めない場合と視点回転のみの場合は静止扱い。100で失敗し、クリアと同じ更新で100に達した場合は失敗を優先する。クリア・失敗後は増加を止める。再生開始時に開始値に初期化する。ダッシュは持続時間制限なしで、便意の減速開始値から不可値まで速度が直線的に歩行速度へ近づき、不可値以上では歩行になる。ゲージが下がって不可値を下回れば再びダッシュできる。指定した階段を実際に上る・下ると移動距離分にそれぞれの倍率を掛ける。通常の床や踊り場、階段での静止加算および衝突加算には階段倍率を掛けない。指定した対象への衝突時には通常・ダッシュ別の値を1回加算し、離れて再接触すると再加算する。複数Colliderを持つ同一対象は1つとして扱う。リトライ機能、便意の波、BGM連動は未実装。駅の階段は仮の形状として配置されている。
 
 **試作用の仮値**：`Assets/Scenes/StationPrototype.unity` の `Player` / `Station Urgency Gauge` に現在のInspector値として開始値10、1mあたり0.35、静止1秒あたり0.08を設定。調整値は試作用で、正式採用は未確認。清掃中のトイレを確認して利用可能な個室に到着した際に80前後になるかは、実際の経路と操作で試遊確認・調整が必要。
+
+**階段の試作用仮値**：`Assets/Scenes/StationPrototype.unity` の `Stairs`、`Stairs (1)`、`Stairs (2)` の `Station Staircase` は上り1.1倍、下り1.3倍。各 `Uphill Direction` はワールド座標で階段の下から上へ向く水平ベクトル。試遊後の調整・採用判断は未完了。
 
 **ダッシュの試作用仮値**：`Assets/Scenes/StationPrototype.unity` の `Player` / `Station Walker` は歩行速度4、基本ダッシュ速度7、減速開始値60、ダッシュ不可値80。操作感と値は試遊後に要確認。
 
@@ -85,6 +87,7 @@
 
 - 駅の配置と各インスタンスの設定：`Assets/Scenes/StationPrototype.unity`。Build Settingsではこのシーンが有効（`ProjectSettings/EditorBuildSettings.asset`）。
 - ゲージの開始値・移動距離あたり・静止時間あたりの増加量：`Assets/Scenes/StationPrototype.unity` の `Player` / `Station Urgency Gauge`。挙動は `Assets/Scripts/StationUrgencyGauge.cs`。
+- 階段の向きと上り・下り倍率：上記シーンの各階段 / `Station Staircase`。挙動は `Assets/Scripts/StationStaircase.cs` と `Assets/Scripts/StationUrgencyGauge.cs`。
 - クリア判定：`Assets/Scenes/StationPrototype.unity` 内の各個室のクリアTrigger、挙動は `Assets/Scripts/StationClearTrigger.cs`、共通クリア状態は `Assets/Scripts/StationClearState.cs`。
 - `Main Camera` の追従設定：上記シーンの `Station Follow Camera`。挙動は `Assets/Scripts/StationFollowCamera.cs`。
 - プレイヤーの歩行・ダッシュ速度、減速開始値、ダッシュ不可値、回転速度：上記シーンの `Player` / `Station Walker`。挙動は `Assets/Scripts/StationWalker.cs`。

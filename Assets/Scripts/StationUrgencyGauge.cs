@@ -10,11 +10,13 @@ public sealed class StationUrgencyGauge : MonoBehaviour
     private Vector3 previousPosition;
     private GUIStyle labelStyle;
     private Font japaneseFont;
+    private CharacterController controller;
 
     private void Awake()
     {
         Value = Mathf.Clamp(startValue, 0f, 100f);
         previousPosition = transform.position;
+        controller = GetComponent<CharacterController>();
     }
 
     // Called once after the player has moved, before resolving a pending clear.
@@ -26,9 +28,34 @@ public sealed class StationUrgencyGauge : MonoBehaviour
         delta.y = 0f;
         float distance = delta.magnitude;
         float increase = distance > 0.0001f
-            ? distance * Mathf.Max(0f, increasePerMeter)
+            ? distance * Mathf.Max(0f, increasePerMeter) * StairMultiplier(delta)
             : Mathf.Max(0f, deltaTime) * Mathf.Max(0f, increasePerIdleSecond);
         Value = Mathf.Clamp(Value + increase, 0f, 100f);
+    }
+
+    private float StairMultiplier(Vector3 movement)
+    {
+        // Probe beneath the centre of the feet, so adjacent floors and landings are not stair zones.
+        Vector3 feet = controller != null
+            ? transform.TransformPoint(controller.center) - Vector3.up * (controller.height * Mathf.Abs(transform.lossyScale.y) * .5f)
+            : transform.position;
+        RaycastHit[] hits = Physics.RaycastAll(feet + Vector3.up * .35f, Vector3.down, 1.0f,
+            Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+        float nearest = float.PositiveInfinity;
+        StationStaircase staircase = null;
+        foreach (var hit in hits)
+        {
+            if (hit.collider.transform.IsChildOf(transform)) continue;
+            var candidate = hit.collider.GetComponentInParent<StationStaircase>();
+            // Prefer a non-stair surface when a landing and the top tread coincide.
+            if (hit.distance < nearest - .002f ||
+                (Mathf.Abs(hit.distance - nearest) <= .002f && candidate == null))
+            {
+                nearest = hit.distance;
+                staircase = candidate;
+            }
+        }
+        return staircase != null && staircase.isActiveAndEnabled ? staircase.Multiplier(movement) : 1f;
     }
 
     public void AddCollision(float amount)
@@ -68,3 +95,4 @@ public sealed class StationUrgencyGauge : MonoBehaviour
         GUI.matrix = oldMatrix;
     }
 }
+
