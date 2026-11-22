@@ -12,6 +12,7 @@ public class StationWalker : MonoBehaviour
     CharacterController controller;
     Transform cameraTransform;
     StationUrgencyGauge gauge;
+    StationUrgencyWave wave;
     StationClearState state;
     readonly HashSet<StationCollisionTarget> touching = new HashSet<StationCollisionTarget>();
     readonly List<StationCollisionTarget> released = new List<StationCollisionTarget>();
@@ -21,12 +22,14 @@ public class StationWalker : MonoBehaviour
     void Awake() {
         controller = GetComponent<CharacterController>();
         gauge = GetComponent<StationUrgencyGauge>();
+        wave = GetComponent<StationUrgencyWave>();
         state = GetComponent<StationClearState>();
     }
     void Start() {
         if (Camera.main != null) cameraTransform = Camera.main.transform;
     }
     void Update() {
+        if (wave != null) wave.Advance(Time.deltaTime);
         Move(new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")),
             Input.GetKey(KeyCode.LeftShift), Time.deltaTime);
     }
@@ -44,11 +47,13 @@ public class StationWalker : MonoBehaviour
         float urgency = gauge != null ? gauge.Value : 0f;
         float unavailable = Mathf.Clamp(dashUnavailableAt, .01f, 99.99f);
         float slowdown = Mathf.Clamp(dashSlowdownStart, 0f, unavailable);
-        if (dashHeld && movement.sqrMagnitude > .001f && urgency < unavailable) {
+        bool waveActive = wave != null && wave.IsActive;
+        if (!waveActive && dashHeld && movement.sqrMagnitude > .001f && urgency < unavailable) {
             float t = slowdown < unavailable ? Mathf.InverseLerp(slowdown, unavailable, urgency) : 0f;
             currentSpeed = Mathf.Lerp(Mathf.Max(speed, dashSpeed), speed, t);
         }
-        dashingThisMove = dashHeld && movement.sqrMagnitude > .001f && urgency < unavailable && currentSpeed > speed + .0001f;
+        if (waveActive) currentSpeed = speed * wave.WalkingSpeedMultiplier;
+        dashingThisMove = !waveActive && dashHeld && movement.sqrMagnitude > .001f && urgency < unavailable && currentSpeed > speed + .0001f;
         Vector3 before = transform.position;
         controller.Move((movement * currentSpeed + Vector3.down * 3f) * deltaTime);
         Vector3 actualMovement = transform.position - before;

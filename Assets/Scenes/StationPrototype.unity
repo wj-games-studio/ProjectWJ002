@@ -8007,6 +8007,7 @@ GameObject:
   - component: {fileID: 909944290}
   - component: {fileID: 909944293}
   - component: {fileID: 909944294}
+  - component: {fileID: 909944295}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -8101,6 +8102,22 @@ MonoBehaviour:
   increasePerMeter: 0.35
   increasePerIdleSecond: 0.08
   increasePerFallMeter: 5
+--- !u!114 &909944295
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 909944289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0f930d433482834183154836136de73, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StationUrgencyWave
+  minimumInterval: 15
+  maximumInterval: 25
+  duration: 2
+  walkingSpeedMultiplier: 0.3
 --- !u!1 &945439286
 GameObject:
   m_ObjectHideFlags: 0
