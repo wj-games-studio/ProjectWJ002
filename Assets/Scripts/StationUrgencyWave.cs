@@ -8,6 +8,7 @@ public sealed class StationUrgencyWave : MonoBehaviour
     [SerializeField, Min(0f)] private float maximumInterval = 25f;
     [SerializeField, Min(0f)] private float duration = 2f;
     [SerializeField, Range(0f, 1f)] private float walkingSpeedMultiplier = .3f;
+    public event System.Action WaveStarted;
     private StationClearState state;
     private float remaining;
     private bool active;
@@ -40,7 +41,7 @@ public sealed class StationUrgencyWave : MonoBehaviour
         {
             elapsed -= remaining;
             if (active) { active = false; ScheduleNext(); }
-            else { active = true; remaining = Mathf.Max(.01f, duration); }
+            else { active = true; remaining = Mathf.Max(.01f, duration); WaveStarted?.Invoke(); }
         }
         remaining -= elapsed;
     }
