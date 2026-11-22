@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(StationUrgencyGauge))]
 public sealed class StationClearState : MonoBehaviour
@@ -15,6 +16,12 @@ public sealed class StationClearState : MonoBehaviour
     public void Clear()
     {
         if (!IsCleared && !IsFailed) clearRequested = true;
+    }
+
+    private void Update()
+    {
+        if ((IsCleared || IsFailed) && Input.GetKeyDown(KeyCode.R))
+            SceneManager.LoadScene(gameObject.scene.name);
     }
 
     private void LateUpdate() { AdvanceFrame(Time.deltaTime); }
@@ -35,10 +42,10 @@ public sealed class StationClearState : MonoBehaviour
         if (messageStyle == null)
         {
             japaneseFont = Font.CreateDynamicFontFromOSFont(new[] { "Yu Gothic", "Meiryo", "Arial Unicode MS" }, 32);
-            messageStyle = new GUIStyle(GUI.skin.box) { alignment = TextAnchor.MiddleCenter, fontSize = 32, font = japaneseFont };
+            messageStyle = new GUIStyle(GUI.skin.box) { alignment = TextAnchor.MiddleCenter, fontSize = 26, font = japaneseFont };
             messageStyle.normal.textColor = Color.white;
         }
-        string message = IsFailed ? "失敗" : "ステージクリア";
+        string message = IsFailed ? "失敗\nRキー：リトライ" : "ステージクリア\nRキー：リトライ";
         GUI.Box(new Rect((Screen.width - 360f) / 2f, (Screen.height - 90f) / 2f, 360f, 90f), message, messageStyle);
     }
 }

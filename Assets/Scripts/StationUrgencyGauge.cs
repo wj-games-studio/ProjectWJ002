@@ -79,6 +79,11 @@ public sealed class StationUrgencyGauge : MonoBehaviour
         return staircase != null && staircase.isActiveAndEnabled ? staircase.Multiplier(movement) : 1f;
     }
 
+    public void Recover(float amount)
+    {
+        Value = Mathf.Clamp(Value - Mathf.Max(0f, amount), 0f, 100f);
+    }
+
     public void AddCollision(float amount)
     {
         Value = Mathf.Clamp(Value + Mathf.Max(0f, amount), 0f, 100f);
