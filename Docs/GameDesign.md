@@ -79,15 +79,16 @@
 
 **企画**：アイテムは1個まで持て、任意のタイミングで使用できる。出現候補地点は固定し、アイテムの種類と「何もなし」を抽選する。長いステージでは必要に応じてお守りを確定配置する。お守りは便意ゲージを下げる。
 
-**暫定**：携帯マップは1回使い切り。近くのトイレ1か所の階とおおまかな位置を示し、満室または清掃中と確認済みの場所があれば別候補を案内する。
+**企画**：トイレレーダーは1回使い切り。試作では使用時に直線距離が最も近いトイレ入口1か所を選び、指定時間アイコンで示す。満室・清掃中の確認情報による候補除外は状態管理の実装後に検討する。
 
-**現状**：駅シーンに試遊用のお守り1個を固定配置。所持枠は1個で、プレイ中に近づいて左クリックで拾い、右クリックで使用して便意ゲージを25減らす（下限0）。枠が埋まっている場合は拾えず床に残る。カーソル解放中はクリックによる再ロックが優先され、そのクリックでは拾わない。クリア・失敗後は使用と取得を無効にし、Rキーでシーンを再読み込みすると所持枠と配置が初期状態に戻る。抽選と携帯マップは未実装。
+**現状**：駅シーンに試遊用のお守り1個を固定配置。所持枠は1個で、プレイ中に近づいて左クリックで拾い、右クリックで使用して便意ゲージを25減らす（下限0）。枠が埋まっている場合は拾えず床に残る。カーソル解放中はクリックによる再ロックが優先され、そのクリックでは拾わない。クリア・失敗後は使用と取得を無効にし、Rキーでシーンを再読み込みすると所持枠と配置が初期状態に戻る。同じ枠でトイレレーダーも拾って使える。使用成功時に最寄りの入口にアイコンを10秒表示し、表示中は移動・カメラ操作が可能。候補がない場合は消費しない。抽選と確認済みの状態管理は未実装。
 
-**要確認**：候補がない場合の携帯マップの挙動、場所の選び方、抽選確率やお守りの効果量。
+**要確認**：入口の見え方、状態管理による候補除外、抽選確率やお守りの効果量。
 
 ## 実装・設定の参照先
 
 - 駅の配置と各インスタンスの設定：`Assets/Scenes/StationPrototype.unity`。Build Settingsではこのシーンが有効（`ProjectSettings/EditorBuildSettings.asset`）。
+- トイレレーダー：駅シーンの `Player` / `Station Toilet Radar` で表示時間（試用値10秒）、アイコンの近距離サイズ（40）、最小サイズ（20）、距離範囲（5〜50m）、画面端の余白、画像を調整。遠いほどアイコンを小さくする。値と視認性は試遊後に要確認。対象候補は `Station Toilet Entrance` を付けた入口マーカー。別ステージでは各トイレ入口に空のGameObjectを置き、同コンポーネントを追加する（Collider不要）。`Assets/Art/References/toiletIcon.png` を表紙と表示に使用。挙動は `StationToiletRadar.cs`、`StationRadarPickup.cs`、`StationItemSlot.cs`。
 - お守り：駅シーンの `Test Omamori` / `Station Omamori` の `Recovery Amount`（試用値25）。拾得距離は `Player` / `Station Item Slot` の `Pickup Distance`（試用値2）。挙動は `Assets/Scripts/StationOmamori.cs` と `Assets/Scripts/StationItemSlot.cs`。
 - 駅BGM：`Assets/Audio/BGM/1_stationBGM.mp3`。`Assets/Scenes/StationPrototype.unity` の `Station BGM` / `Audio Source` が自動再生・ループする。`Station Bgm Distance` の試用値はゲージ0で音量0.5・カットオフ22000Hz、100で音量0.1・1400Hz、遷移0.5秒。音量とこもり具合の調整は同コンポーネントを使用する。聴感と採用は試遊後に要確認。挙動は `Assets/Scripts/StationBgmDistance.cs`。
 - 心拍音・腹部の効果音：駅シーンの `Station Urgency Sounds` / `Station Urgency Sounds`。試用値は心拍音のゲージ0時0、100時0.6、腹部の音0.7、音量遷移0.5秒。音源は `Assets/Audio/SE/heartbeat.mp3` と `Assets/Audio/SE/stomach.mp3`。聴感・音量は試遊後に要確認。挙動は `Assets/Scripts/StationUrgencySounds.cs`。
