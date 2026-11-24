@@ -6,6 +6,16 @@ public sealed class StationClearTrigger : MonoBehaviour
     [SerializeField] private CharacterController player;
     [SerializeField] private bool isAvailable = true;
 
+    private void Awake()
+    {
+        // Prefabs cannot serialize a reference to a scene player.
+        if (player == null)
+        {
+            var walker = FindFirstObjectByType<StationWalker>();
+            if (walker != null) player = walker.GetComponent<CharacterController>();
+        }
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         if (!isAvailable || player == null || other != player) return;

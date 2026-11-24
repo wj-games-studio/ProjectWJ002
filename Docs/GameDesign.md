@@ -21,7 +21,7 @@
 
 **現状**：`Assets/Scenes/StationPrototype.unity` に改札、交差する通行人、階段下の清掃中トイレ、2つの迂回経路、開いた個室と案内板を配置している。利用可能なトイレは奥の通路を20ユニット延長した先に配置した試作で、距離感は試遊後に要確認。清掃中・利用可能は固定の見た目で表現している。案内板は英語の仮表示。開いた個室はモデル上の空間であり、状態を持つトイレ機能ではない。`Assets/Editor/StationRouteCheck.cs` は2経路の衝突チェックを行うが、試遊での視認性や誘導の検証には代わらない。
 
-**要確認**：現在の案内板が実際の画角・移動速度で分岐前に読めるか、両ルートの分かりやすさ、個室への進入・到達が遊びとして成立するか。駅のレイアウトや表現の正式採用も未確認。
+**要確認**：現在の案内板が実際の画角・移動速度で分岐前に読めるか、両ルートの分かりやすさ、個室への進入・到達が遊びとして成立するか。駅全体のレイアウトや表現の正式採用も未確認。
 
 ## カメラと操作
 
@@ -71,7 +71,9 @@
 
 **企画**：満室や清掃中で使えないことは現地で分かる。個室がプレイ中ずっと埋まっているか、時間で空くかはステージごとに変える。個室内の人がスマホを見ているなど、何をしているか分かる演出を入れたい。
 
-**現状**：清掃中の表示と固定された開いた個室がある。駅シーンの各個室の大便器の正面にプレイヤー専用のクリアTriggerを配置している。現在は開いた個室のみ有効で、閉じた2室はTriggerの Is Available をオフにしている。ゴールの抽選・個室状態管理は未実装。ゲージが100未満の場合に限りクリアできる。満室や経時的な空き、個室内の人物・行動の演出は未実装。
+**採用仕様**：トイレの基本形状は現在の駅シーンの配置を基準とする。再利用用の `Assets/Prehab/RestroomFixtures/Prefabs/Station Restroom.prefab` に入口・壁・床・個室・小便器・手洗い場をまとめた。
+
+**現状**：2階の `Station Restroom` はトイレ内に待機する18人の行列があり、入口の外からは壁の奥に隠れる。個室前の通行を塞ぎ、2階の全個室のクリア判定を無効にしている。行列は固定配置の試作で、表示・導線は手動試遊で要確認。1階には清掃中の表示と固定された開いた個室がある。駅シーンの各個室の大便器の正面にプレイヤー専用のクリアTriggerを配置している。1階は開いた個室のみ有効で、閉じた2室と2階の全個室はTriggerの Is Available をオフにしている。ゴールの抽選・個室状態管理は未実装。ゲージが100未満の場合に限りクリアできる。満室や経時的な空き、個室内の人物・行動の演出は未実装。
 
 **要確認**：各ステージの個室状態、空くタイミングや演出の見せ方。
 
@@ -102,6 +104,8 @@
 - 衝突対象ごとの加算量：対象の共通親に付けた `Station Collision Target`。通行人の設定は上記シーンの各 `Crossing passenger`。挙動は `Assets/Scripts/StationCollisionTarget.cs` と `Assets/Scripts/StationWalker.cs`。
 - 通行人の両端・速度：上記シーンの各 `Crossing passenger` / `Crowd Walker`。挙動は `Assets/Scripts/CrowdWalker.cs`。
 - シーン生成のひな形：`Assets/Editor/StationSceneBuilder.cs` と `Assets/Editor/StationThirdPersonSetup.cs`。生成時にシーンを作り直すため、現在のInspector調整をそのまま保持するとは限らない。
+- 2階の行列・進入防止：駅シーンの `Station Restroom` / `Crowded restroom queue`。各個室の利用可否は同インスタンス内の `Station Clear Trigger`。
+- トイレ基本形状：`Assets/Prehab/RestroomFixtures/Prefabs/Station Restroom.prefab`。入口マーカー1個と3個室（利用可能1・閉鎖2）の判定を含む。シーン内の元配置とは別アセット。
 - 設備・小物のPrefab：`Assets/Prehab/RestroomFixtures/Prefabs` および `Assets/StationProps/Prefabs`。ゲームプレイ用の独立した設定アセット（`.asset`）はない。Project SettingsにはUnityのプロジェクト設定がある。
 - 別シーン：`Assets/Scenes/Stage1_Station.unity`。Build Settingsへの登録は未設定。
 
