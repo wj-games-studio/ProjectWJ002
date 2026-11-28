@@ -8,5 +8,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/StationPrototype.unity
     guid: 7efe2000bf653fe4aa7a34b04d8ec298
+  - enabled: 1
+    path: Assets/Scenes/CompanyPrototype.unity
+    guid: 3f2c45f451da4af478afb56dfd801dde
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

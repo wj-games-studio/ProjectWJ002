@@ -23,6 +23,14 @@
 
 **要確認**：現在の案内板が実際の画角・移動速度で分岐前に読めるか、両ルートの分かりやすさ、個室への進入・到達が遊びとして成立するか。駅全体のレイアウトや表現の正式採用も未確認。
 
+## 会社ステージの試作
+
+**現状**：`Assets/Scenes/CompanyPrototype.unity` は10階建ての仮マップ。7階の自席前から開始し、1階はガラス入口・受付・待合、2〜10階は共通の執務室とエレベーターホールを持ち、7階を基に2〜6階と8〜10階の壁・床・家具・エレベーターホールを更新した。1階は従来のエントランスを維持している。4〜10階にトイレを設け、7階個室は閉じた仮配置。7階にはカードキーの配置候補とカードリーダーの仮モデルがあるが、取得・開錠は未実装。
+
+**移動の試作**：2〜10階には7階で調整された階段を配置している。エレベーターは近くでEを押し、1〜9キーまたは0キー（10階）で移動する。7階を基にした2〜10階のホールには4つのエレベーターPrefabがある。1階との接続、回転したエレベーターの乗降位置、階段での移動経路は手動試遊で再確認が必要。各階は `Company Building` 以下の `Floor 01`〜`Floor 10` にまとめ、床・壁の部材と机は `Assets/CompanyPrototype/Prefabs` の共通Prefabを使用する。便意ゲージは経路試用のため増加量0で、難度調整は未着手。社員による個室争奪は未実装。
+
+**要確認**：階段の見た目、フロアの誘導・広さ、エレベーターの操作感、個室・カードキーのゲーム仕様は手動試遊後に調整する。
+
 ## カメラと操作
 
 **採用仕様（暫定）**：現在の背後寄りのTPS視点と、シーンに保存されたInspector調整を現時点の本仕様として採用する。今後の調整はあり得る。`Assets/Scenes/StationPrototype.unity` の `Main Camera` / `Station Follow Camera` を設定値の正本とする。
@@ -89,6 +97,7 @@
 
 ## 実装・設定の参照先
 
+- 会社ステージ：`Assets/Scenes/CompanyPrototype.unity`。各階は `Company Building` 以下にあり、7階の一部の家具・階段・エレベーターはシーン直下。共通Prefabは `Assets/CompanyPrototype/Prefabs/Office Elevator.prefab` で、各階の同じ水平位置に置き、`Floor Height` と `Floor One Height` を建物に合わせて設定する。
 - 駅の配置と各インスタンスの設定：`Assets/Scenes/StationPrototype.unity`。Build Settingsではこのシーンが有効（`ProjectSettings/EditorBuildSettings.asset`）。
 - トイレレーダー：駅シーンの `Player` / `Station Toilet Radar` で表示時間（試用値10秒）、アイコンの近距離サイズ（40）、最小サイズ（20）、距離範囲（5〜50m）、画面端の余白、画像を調整。遠いほどアイコンを小さくする。値と視認性は試遊後に要確認。対象候補は `Station Toilet Entrance` を付けた入口マーカー。別ステージでは各トイレ入口に空のGameObjectを置き、同コンポーネントを追加する（Collider不要）。`Assets/Art/References/toiletIcon.png` を表紙と表示に使用。挙動は `StationToiletRadar.cs`、`StationRadarPickup.cs`、`StationItemSlot.cs`。
 - お守り：駅シーンの `Test Omamori` / `Station Omamori` の `Recovery Amount`（試用値25）。拾得距離は `Player` / `Station Item Slot` の `Pickup Distance`（試用値2）。挙動は `Assets/Scripts/StationOmamori.cs` と `Assets/Scripts/StationItemSlot.cs`。
@@ -108,4 +117,5 @@
 - トイレ基本形状：`Assets/Prehab/RestroomFixtures/Prefabs/Station Restroom.prefab`。入口マーカー1個と3個室（利用可能1・閉鎖2）の判定を含む。シーン内の元配置とは別アセット。
 - 設備・小物のPrefab：`Assets/Prehab/RestroomFixtures/Prefabs` および `Assets/StationProps/Prefabs`。ゲームプレイ用の独立した設定アセット（`.asset`）はない。Project SettingsにはUnityのプロジェクト設定がある。
 - 別シーン：`Assets/Scenes/Stage1_Station.unity`。Build Settingsへの登録は未設定。
+
 
