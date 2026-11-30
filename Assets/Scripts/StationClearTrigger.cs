@@ -6,6 +6,8 @@ public sealed class StationClearTrigger : MonoBehaviour
     [SerializeField] private CharacterController player;
     [SerializeField] private bool isAvailable = true;
 
+    public void SetAvailable(bool value) { isAvailable = value; }
+
     private void Awake()
     {
         // Prefabs cannot serialize a reference to a scene player.
@@ -23,3 +25,4 @@ public sealed class StationClearTrigger : MonoBehaviour
         if (state != null) state.Clear();
     }
 }
+

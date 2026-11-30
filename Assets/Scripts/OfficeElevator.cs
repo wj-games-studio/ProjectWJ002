@@ -31,12 +31,18 @@ public sealed class OfficeElevator : MonoBehaviour
     }
     public void GoToFloor(int floor)
     {
-        if (player == null || floor < 1 || floor > 10) return;
-        var cc = player.GetComponent<CharacterController>();
-        if (cc != null) cc.enabled = false;
-        player.position = new Vector3(transform.position.x, floorOneHeight + (floor - 1) * floorHeight + .06f, transform.position.z - 1.3f);
-        if (cc != null) cc.enabled = true;
+        Transport(player, floor);
         choosing = false;
+    }
+    public void Transport(Transform traveller, int floor)
+    {
+        if (traveller == null || floor < 1 || floor > 10) return;
+        var cc = traveller.GetComponent<CharacterController>();
+        if (cc != null) cc.enabled = false;
+        Vector3 exit = transform.position - transform.forward * 1.3f;
+        exit.y = floorOneHeight + (floor - 1) * floorHeight + .06f;
+        traveller.position = exit;
+        if (cc != null) cc.enabled = true;
     }
     private void OnGUI()
     {
@@ -46,3 +52,5 @@ public sealed class OfficeElevator : MonoBehaviour
         GUI.Box(new Rect((Screen.width-340)*.5f,Screen.height-100,340,70),message,style);
     }
 }
+
+
