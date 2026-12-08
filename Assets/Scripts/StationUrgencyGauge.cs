@@ -22,6 +22,9 @@ public sealed class StationUrgencyGauge : MonoBehaviour
         controller = GetComponent<CharacterController>();
     }
 
+    // Repositioning for a hiding place is not travelled distance or a fall.
+    public void ResetMovementTracking() { previousPosition = transform.position; airborne = false; }
+
     // Called once after the player has moved, before resolving a pending clear.
     public void Advance(float deltaTime)
     {
@@ -121,4 +124,5 @@ public sealed class StationUrgencyGauge : MonoBehaviour
         GUI.matrix = oldMatrix;
     }
 }
+
 

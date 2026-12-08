@@ -18,6 +18,9 @@ public sealed class StationClearState : MonoBehaviour
         if (!IsCleared && !IsFailed) clearRequested = true;
     }
 
+    // Capture uses the same failure screen and retry as a full urgency gauge.
+    public void Fail() { if (IsCleared || IsFailed) return; clearRequested = false; IsFailed = true; }
+
     private void Update()
     {
         if ((IsCleared || IsFailed) && Input.GetKeyDown(KeyCode.R))
@@ -49,3 +52,4 @@ public sealed class StationClearState : MonoBehaviour
         GUI.Box(new Rect((Screen.width - 360f) / 2f, (Screen.height - 90f) / 2f, 360f, 90f), message, messageStyle);
     }
 }
+
