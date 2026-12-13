@@ -17,5 +17,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/ShoppingMallPrototype.unity
     guid: a977aa1abc03e1d4d832f58ae11566aa
+  - enabled: 1
+    path: Assets/Scenes/SchoolPrototype.unity
+    guid: 4c90537d919f07541aa050f1806f75af
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
