@@ -20,5 +20,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SchoolPrototype.unity
     guid: 4c90537d919f07541aa050f1806f75af
+  - enabled: 1
+    path: Assets/Scenes/RyokanPrototype.unity
+    guid: bf9fd72185ff5f7498fd1961e1adc52b
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
