@@ -29,5 +29,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SkiPrototype.unity
     guid: b8d424ccc54d8d141bf62a63c9008868
+  - enabled: 1
+    path: Assets/Scenes/SpaceStationPrototype.unity
+    guid: e6207dc4463efec47a3dfd4953c18f3d
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
