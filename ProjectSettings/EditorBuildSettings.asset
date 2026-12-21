@@ -32,5 +32,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SpaceStationPrototype.unity
     guid: e6207dc4463efec47a3dfd4953c18f3d
+  - enabled: 1
+    path: Assets/Scenes/HauntedMazePrototype.unity
+    guid: 5cf04aba7bc707f4ca4a17ec92207d90
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
