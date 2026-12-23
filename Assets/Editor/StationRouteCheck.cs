@@ -8,7 +8,7 @@ public static class StationRouteCheck {
             throw new System.Exception("Blocked route " + a + " -> " + b + " by " + hit.collider.name);
     }
     public static void Run() {
-        EditorSceneManager.OpenScene("Assets/Scenes/StationPrototype.unity"); Physics.SyncTransforms();
+        EditorSceneManager.OpenScene("Assets/Scenes/Unused/StationPrototype.unity"); Physics.SyncTransforms();
         Segment(new Vector3(0,0,3),new Vector3(0,0,23));
         Segment(new Vector3(0,0,23),new Vector3(0,0,11));
         Segment(new Vector3(0,0,11),new Vector3(-10,0,11));

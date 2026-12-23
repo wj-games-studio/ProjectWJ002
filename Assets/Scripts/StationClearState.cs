@@ -6,7 +6,7 @@ public sealed class StationClearState : MonoBehaviour
 {
     // Explicit order is independent of the scenes' order in Build Settings.
     private static readonly string[] StageOrder = {
-        "StationPrototype", "SchoolPrototype", "RyokanPrototype", "SkiPrototype",
+        "StationRedesignPrototype", "SchoolPrototype", "RyokanPrototype", "SkiPrototype",
         "CompanyPrototype", "NightTrainPrototype", "DemonCastlePrototype", "ShoppingMallPrototype",
         "SpaceStationPrototype", "HauntedMazePrototype"
     };

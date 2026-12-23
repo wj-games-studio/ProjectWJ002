@@ -23,7 +23,7 @@ public static class StationThirdPersonSetup {
         cam.GetComponent<Camera>().fieldOfView = follow.fieldOfView;
     }
     public static void Apply() {
-        EditorSceneManager.OpenScene("Assets/Scenes/StationPrototype.unity");
+        EditorSceneManager.OpenScene("Assets/Scenes/Unused/StationPrototype.unity");
         var player = GameObject.Find("Player - WASD and mouse");
         if (player == null) throw new System.Exception("Original player not found");
         var cam = GameObject.FindGameObjectWithTag("MainCamera");

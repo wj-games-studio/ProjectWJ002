@@ -82,8 +82,7 @@ public static class StationSceneBuilder {
         for(int i=0;i<4;i++) { Box("Concourse column",new Vector3(-11+i*7.3f,2.2f,5),new Vector3(.65f,4.4f,.65f),wall); }
         var player=new GameObject("Player - WASD and mouse"); player.transform.position=new Vector3(0,.05f,3); var cc=player.AddComponent<CharacterController>(); cc.height=1.8f; cc.radius=.3f; cc.center=new Vector3(0,.9f,0); player.AddComponent<StationWalker>();
         var cam=new GameObject("Main Camera"); cam.tag="MainCamera"; cam.transform.SetParent(player.transform,false); cam.transform.localPosition=new Vector3(0,1.65f,0); cam.AddComponent<Camera>(); cam.AddComponent<AudioListener>(); StationThirdPersonSetup.ApplyToPlayer(player, cam);
-        EditorSceneManager.SaveScene(scene,"Assets/Scenes/StationPrototype.unity");
-        EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene("Assets/Scenes/StationPrototype.unity",true)};
+        EditorSceneManager.SaveScene(scene,"Assets/Scenes/Unused/StationPrototype.unity");
         AssetDatabase.SaveAssets();
         Debug.Log("Station prototype saved");
     }
